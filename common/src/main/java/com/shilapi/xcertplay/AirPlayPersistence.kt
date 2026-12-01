@@ -668,11 +668,18 @@ object AirPlayPersistence {
             .apply()
     }
 
+    fun defaultCarBrand(): String = CarBrandBadge.autoDefault().key
+
+    fun defaultOemLabel(context: Context): String =
+        CarBrandBadge.fromKey(loadCarBrand(context)).let {
+            if (it == CarBrandBadge.DEFAULT) DEFAULT_OEM_LABEL else context.getString(it.labelRes)
+        }
+
     fun loadOemLabel(context: Context): String =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_OEM_LABEL, DEFAULT_OEM_LABEL)
+            .getString(KEY_OEM_LABEL, null)
             // iOS hides the car icon without a label.
-            .orEmpty().ifBlank { DEFAULT_OEM_LABEL }
+            .orEmpty().ifBlank { defaultOemLabel(context) }
 
     fun saveOemLabel(context: Context, oemLabel: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
@@ -687,8 +694,8 @@ object AirPlayPersistence {
      */
     fun loadCarBrand(context: Context): String =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_CAR_BRAND, DEFAULT_CAR_BRAND)
-            .orEmpty().ifBlank { DEFAULT_CAR_BRAND }
+            .getString(KEY_CAR_BRAND, null)
+            .orEmpty().ifBlank { defaultCarBrand() }
 
     fun saveCarBrand(context: Context, brand: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()

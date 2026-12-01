@@ -6039,13 +6039,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 carButtonSaved()
             }
         }, settingsButtonLayout())
-        if (custom != null || badge != CarBrandBadge.DEFAULT ||
-            name != AirPlayPersistence.DEFAULT_OEM_LABEL
+        if (custom != null || badge.key != AirPlayPersistence.defaultCarBrand() ||
+            name != AirPlayPersistence.defaultOemLabel(this)
         ) parent.addView(
             button(getString(R.string.settings_car_brand_reset), false) {
                 AirPlayPersistence.clearCustomAirPlayIcon(this)
-                AirPlayPersistence.saveCarBrand(this, CarBrandBadge.DEFAULT.key)
-                AirPlayPersistence.saveOemLabel(this, AirPlayPersistence.DEFAULT_OEM_LABEL)
+                AirPlayPersistence.saveCarBrand(this, AirPlayPersistence.defaultCarBrand())
+                AirPlayPersistence.saveOemLabel(this, AirPlayPersistence.defaultOemLabel(this))
                 refreshCarButton()
                 carButtonSaved()
             }, settingsButtonLayout())

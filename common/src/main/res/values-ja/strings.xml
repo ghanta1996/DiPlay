@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DiPlay</string>
+    <string name="app_name">GPlay</string>
     <string name="language_section_title">言語</string>
     <string name="language_app_language">アプリの言語</string>
     <string name="language_system_default">システムの設定に従う</string>
@@ -195,7 +195,7 @@
     <string name="default_placeholder_icon">標準の仮アイコン</string>
     <string name="diagnostic_report_saved">診断レポートを保存しました</string>
     <string name="diagnostics">診断</string>
-    <string name="diplay">DiPlay</string>
+    <string name="diplay">GPlay</string>
     <string name="discard_changes_and_exit_settings">変更を破棄して設定を終了</string>
     <string name="disconnect">切断</string>
     <string name="discovering_iphone">iPhoneを検索しています</string>
@@ -846,7 +846,7 @@
     <string name="car_button_saved_next_connection">保存しました。新しいアイコンと名前は次回のCarPlay接続時に表示されます。</string>
     <string name="settings_car_brand_title">カーブランドバッジ</string>
     <string name="settings_car_brand_summary">CarPlay がアプリ一覧に表示する BYD シリーズのバッジを選択します。名前が既定値またはバッジ名の場合にのみ更新されます。バッジを選ぶとカスタム画像は置き換えられます。</string>
-    <string name="settings_car_brand_default">既定 (BYD)</string>
+    <string name="settings_car_brand_default">既定 (Geely)</string>
     <string name="settings_car_brand_wangchao">Dynasty</string>
     <string name="settings_car_brand_haiyang">Ocean</string>
     <string name="settings_car_brand_fangchengbao">Fang Cheng Bao</string>

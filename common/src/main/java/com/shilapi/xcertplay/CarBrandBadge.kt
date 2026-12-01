@@ -4,7 +4,7 @@ package com.shilapi.xcertplay
 import com.shilapi.xcertplay.host.R
 
 /**
- * Single source of truth for the BYD-series badge presets: the stored preference key, the localized
+ * Single source of truth for the car-brand badge presets: the stored preference key, the localized
  * setting label and the packaged res/raw icon. The settings preview and the icon actually sent to
  * the iPhone both read this enum, so a badge can never be added to one side only.
  */
@@ -13,7 +13,7 @@ enum class CarBrandBadge(
     val labelRes: Int,
     val iconRawRes: Int,
 ) {
-    DEFAULT("default", R.string.settings_car_brand_default, R.raw.ic_car_home),
+    DEFAULT("default", R.string.settings_car_brand_default, R.raw.ic_car_geely),
     WANGCHAO("wangchao", R.string.settings_car_brand_wangchao, R.raw.ic_car_wangchao),
     HAIYANG("haiyang", R.string.settings_car_brand_haiyang, R.raw.ic_car_haiyang),
     FANGCHENGBAO(
@@ -27,7 +27,7 @@ enum class CarBrandBadge(
     ;
 
     companion object {
-        /** Stored values from older builds or unknown keys fall back to the default BYD badge. */
+        /** Stored values from older builds or unknown keys fall back to the default Geely badge. */
         fun fromKey(key: String?): CarBrandBadge =
             entries.firstOrNull { it.key == key } ?: DEFAULT
     }

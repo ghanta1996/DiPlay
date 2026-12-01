@@ -96,7 +96,7 @@
     <string name="safe_area_mapping_summary">Área segura: %1$d x %2$d em (%3$d, %4$d) de %5$d x %6$d</string>
     <string name="settings_android9_compat">As seguintes configurações não estão disponíveis e ficam ocultas no Android 9 (API 28):\n• Decodificador HEVC por software — a decodificação por hardware é usada no lugar.</string>
     <string name="settings_mfi_address_hint">O endereço deve começar com http:// ou https://. O token é opcional e enviado como bearer token de Authorization.</string>
-    <string name="app_name">DiPlay</string>
+    <string name="app_name">GPlay</string>
     <string name="language_section_title">Idioma</string>
     <string name="language_app_language">Idioma do app</string>
     <string name="language_system_default">Padrão do sistema</string>
@@ -198,7 +198,7 @@
     <string name="default_placeholder_icon">Ícone de espaço reservado padrão</string>
     <string name="diagnostic_report_saved">Relatório de diagnóstico salvo</string>
     <string name="diagnostics">Diagnóstico</string>
-    <string name="diplay">DiPlay</string>
+    <string name="diplay">GPlay</string>
     <string name="discard_changes_and_exit_settings">Descartar mudanças e sair das configurações</string>
     <string name="disconnect">Desconectar</string>
     <string name="discovering_iphone">Procurando o iPhone</string>
@@ -1084,7 +1084,7 @@
     <string name="settings_car_music_link_drop_description">Em algumas centrais, o link de música Bluetooth do próprio carro com o iPhone pausa a música do CarPlay assim que ela começa. Com isto ligado, o DiPlay desconecta só esse link de música com o iPhone desta sessão enquanto o CarPlay roda e tenta conectá-lo de novo quando o CarPlay termina; em algumas centrais isso não é possível, e a música Bluetooth do carro pode continuar desligada depois que o CarPlay termina. As chamadas pelo Bluetooth do carro e o pareamento continuam. Não faz nada quando o áudio do CarPlay toca pelo Bluetooth do carro. Por cabo, usa o iPhone escolhido no DiPlay. Vale na próxima conexão.</string>
     <string name="settings_car_brand_title">Emblema da marca do carro</string>
     <string name="settings_car_brand_summary">Escolhe o emblema da série BYD que o CarPlay mostra na lista de apps. O nome só é atualizado quando ainda é o padrão ou o nome de um emblema. Escolher um emblema substitui uma imagem personalizada.</string>
-    <string name="settings_car_brand_default">Padrão (BYD)</string>
+    <string name="settings_car_brand_default">Padrão (Geely)</string>
     <string name="settings_car_brand_wangchao">Dynasty</string>
     <string name="settings_car_brand_haiyang">Ocean</string>
     <string name="settings_car_brand_fangchengbao">Fang Cheng Bao</string>

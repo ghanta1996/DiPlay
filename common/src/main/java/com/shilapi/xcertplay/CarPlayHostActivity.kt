@@ -5213,7 +5213,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         appendLog(MusicOutputDiagnostics.read(AirPlayPersistence.loadMediaAudioChannel(this))
             .summary(audioOffered = !carBluetoothAudio))
         return AirPlayConfig(
-            deviceName = "DiPlay",
+            deviceName = "GPlay",
             deviceId = DiPlayBootstrap.deviceId(airPlayIdentity),
             btMac = DiPlayBluetooth.localAddress(this) ?: DiPlayBootstrap.deviceId(airPlayIdentity),
             sourceVersion = "950.7.1",

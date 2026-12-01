@@ -95,7 +95,7 @@
     <string name="safe_area_mapping_summary">안전 영역: %1$d x %2$d, (%3$d, %4$d) 위치, 전체 크기 %5$d x %6$d</string>
     <string name="settings_android9_compat">Android 9(API 28)에서는 다음 설정을 사용할 수 없어 숨겨집니다:\n• HEVC 소프트웨어 디코더 — 대신 하드웨어 디코딩을 사용합니다.</string>
     <string name="settings_mfi_address_hint">주소는 http:// 또는 https://로 시작해야 합니다. 토큰은 선택 사항이며 Authorization bearer token으로 전송됩니다.</string>
-    <string name="app_name">GPlay</string>
+    <string name="app_name">DiPlay</string>
     <string name="language_section_title">언어</string>
     <string name="language_app_language">앱 언어</string>
     <string name="language_system_default">시스템 기본값</string>
@@ -197,7 +197,7 @@
     <string name="default_placeholder_icon">기본 자리표시자 아이콘</string>
     <string name="diagnostic_report_saved">진단 보고서를 저장했습니다.</string>
     <string name="diagnostics">진단</string>
-    <string name="diplay">GPlay</string>
+    <string name="diplay">DiPlay</string>
     <string name="discard_changes_and_exit_settings">변경 사항을 버리고 설정 종료</string>
     <string name="disconnect">연결 해제</string>
     <string name="discovering_iphone">iPhone 검색 중</string>
@@ -836,7 +836,7 @@
     <string name="car_button_saved_next_connection">저장했습니다. 다음 연결 때 CarPlay에 새 아이콘과 이름이 표시됩니다.</string>
     <string name="settings_car_brand_title">차량 브랜드 뱃지</string>
     <string name="settings_car_brand_summary">CarPlay 앱 목록에 표시되는 BYD 계열 뱃지를 선택합니다. 이름이 기본값 또는 뱃지 이름일 때만 함께 업데이트됩니다. 뱃지를 선택하면 사용자 지정 이미지가 교체됩니다.</string>
-    <string name="settings_car_brand_default">기본 (Geely)</string>
+    <string name="settings_car_brand_default">기본 (BYD)</string>
     <string name="settings_car_brand_wangchao">Dynasty</string>
     <string name="settings_car_brand_haiyang">Ocean</string>
     <string name="settings_car_brand_fangchengbao">Fang Cheng Bao</string>

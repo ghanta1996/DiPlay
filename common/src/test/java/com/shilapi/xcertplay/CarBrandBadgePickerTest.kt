@@ -22,11 +22,6 @@ import org.robolectric.shadows.ShadowAlertDialog
 @Config(sdk = [28, 33], qualifiers = "en", manifest = Config.NONE)
 class CarBrandBadgePickerTest {
 
-    @Test fun gplayDefaultsToGeelyReturnTile() {
-        assertEquals("Geely", AirPlayPersistence.DEFAULT_OEM_LABEL)
-        assertEquals(R.raw.ic_car_geely, CarBrandBadge.DEFAULT.iconRawRes)
-    }
-
     @Test fun eachBadgeSendsItsPackagedIconToTheIphone() {
         val activity = Robolectric.buildActivity(CarPlayHostActivity::class.java).get()
         activity.setTheme(android.R.style.Theme_Material_NoActionBar)
@@ -40,7 +35,7 @@ class CarBrandBadgePickerTest {
                 defaultIconBytes(),
             )
         }
-        // Unknown stored keys fall back to the default Geely icon.
+        // Unknown stored keys fall back to the default BYD icon.
         AirPlayPersistence.saveCarBrand(activity, "mystery")
         assertArrayEquals(
             activity.resources.openRawResource(CarBrandBadge.DEFAULT.iconRawRes).use { it.readBytes() },

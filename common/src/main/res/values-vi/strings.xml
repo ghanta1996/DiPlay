@@ -96,7 +96,7 @@
     <string name="safe_area_mapping_summary">Vùng an toàn: %1$d x %2$d tại (%3$d, %4$d) trong %5$d x %6$d</string>
     <string name="settings_android9_compat">Các cài đặt sau không khả dụng và bị ẩn trên Android 9 (API 28):\n• Bộ giải mã phần mềm HEVC — giải mã phần cứng được dùng thay thế.</string>
     <string name="settings_mfi_address_hint">Địa chỉ phải bắt đầu bằng http:// hoặc https://. Token là tùy chọn và được gửi dưới dạng bearer token trong Authorization.</string>
-    <string name="app_name">GPlay</string>
+    <string name="app_name">DiPlay</string>
     <string name="language_section_title">Ngôn ngữ</string>
     <string name="language_app_language">Ngôn ngữ ứng dụng</string>
     <string name="language_system_default">Mặc định hệ thống</string>
@@ -198,7 +198,7 @@
     <string name="default_placeholder_icon">Biểu tượng giữ chỗ mặc định</string>
     <string name="diagnostic_report_saved">Đã lưu báo cáo chẩn đoán</string>
     <string name="diagnostics">Chẩn đoán</string>
-    <string name="diplay">GPlay</string>
+    <string name="diplay">DiPlay</string>
     <string name="discard_changes_and_exit_settings">Bỏ thay đổi và thoát cài đặt</string>
     <string name="disconnect">Ngắt kết nối</string>
     <string name="discovering_iphone">Đang tìm iPhone</string>
@@ -1099,7 +1099,7 @@
     <string name="settings_usb_charging_medium">Trung bình (1 A)</string>
     <string name="settings_car_brand_title">Huy hiệu thương hiệu xe</string>
     <string name="settings_car_brand_summary">Chọn huy hiệu dòng xe BYD mà CarPlay hiển thị trong danh sách ứng dụng. Tên chỉ được cập nhật khi vẫn là tên mặc định hoặc tên huy hiệu. Chọn một huy hiệu sẽ thay thế ảnh tùy chỉnh.</string>
-    <string name="settings_car_brand_default">Mặc định (Geely)</string>
+    <string name="settings_car_brand_default">Mặc định (BYD)</string>
     <string name="settings_car_brand_wangchao">Dynasty</string>
     <string name="settings_car_brand_haiyang">Ocean</string>
     <string name="settings_car_brand_fangchengbao">Fang Cheng Bao</string>

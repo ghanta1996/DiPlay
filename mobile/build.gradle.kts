@@ -40,7 +40,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".hudtest"
-            versionNameSuffix = "-gplay-test.1"
+            versionNameSuffix = "-hud-test"
         }
         release {
             optimization {

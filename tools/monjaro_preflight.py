@@ -2,13 +2,14 @@
 """Read-only compatibility probe for Android 9 KX11 head units."""
 import argparse
 import json
+import re
 import subprocess
 import sys
 
 PROPERTIES = (
     "ro.build.version.sdk", "ro.build.version.release", "ro.product.model",
     "ro.product.device", "ro.product.board", "ro.build.display.id",
-    "ro.product.cpu.abilist",
+    "ro.product.cpu.abilist", "ro.build.fingerprint", "ro.product.name",
 )
 FEATURES = ("android.hardware.wifi", "android.hardware.wifi.direct",
             "android.hardware.bluetooth", "android.hardware.bluetooth_le")
@@ -34,6 +35,32 @@ def select_device(listing, requested=None):
         raise ValueError("Connect exactly one authorized device or use --serial.")
     return devices[0]
 
+def display_geometry(raw):
+    """Parse only logical display ID and real dimensions; never emit raw dumpsys data."""
+    if raw is None:
+        return None
+    found = {}
+    for line in raw.splitlines():
+        if "DisplayInfo{" not in line:
+            continue
+        ident = re.search(r"\bdisplayId\s*[=:]?\s*(\d+)", line)
+        size = re.search(r"\breal\s+(\d+)\s*x\s*(\d+)", line)
+        rotation = re.search(r"\brotation\s*[=:]?\s*(\d+)", line)
+        if ident and size:
+            entry = {"id": int(ident[1]), "width": int(size[1]), "height": int(size[2]),
+                     "rotation": int(rotation[1]) if rotation else None}
+            found.setdefault(entry["id"], []).append(entry)
+    return [entries[0] for _, entries in sorted(found.items())
+            if all(e == entries[0] for e in entries)]
+
+
+def interfaces(raw):
+    if raw is None:
+        return None
+    # Interface names only, no IP addresses, MAC addresses or network credentials.
+    return sorted(set(re.findall(r"^\d+: ([a-zA-Z0-9_.-]+)(?:@[^:]+)?:", raw, re.M)))
+
+
 def probe(run=adb, serial=None):
     target = select_device(run(["devices"]), serial)
     def shell(*args):
@@ -56,6 +83,8 @@ def probe(run=adb, serial=None):
                for key in ("wifi_on", "bluetooth_on")}
     return {"properties": props, "features": features, "packages": packages,
             "radio_settings": toggles,
+            "displays": display_geometry(safe("dumpsys", "display")),
+            "network_interfaces": interfaces(safe("ip", "-o", "link", "show")),
             "limitations": "Feature declarations and radio settings do not prove wireless CarPlay works."}
 
 def main():

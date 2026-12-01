@@ -29,3 +29,13 @@ Host tests: `python3 -m unittest discover -s tools -p test_monjaro_preflight.py`
 ## Build limitations
 
 Upstream source-only builds omit accessory authentication material; this branch does not copy or publish such material. Android SDK 37 and the upstream build requirements are needed to build/test the app; this host utility does not require them. GPL-3.0 and retained third-party notices remain in force.
+
+## HUD development branch
+
+The reference implementation is described in upstream [#1194](https://github.com/shihabal3amri/DiPlay/issues/1194) and the community `geely-hudinfo` branch (23633b0). We use its reported 1920x1080 secondary canvas and 4x map resolution as research evidence, not as a validated UAE firmware profile. Our separate overlay implementation uses the existing stream 111 mirror path; it never changes DIM mode, sends OEM broadcasts, or writes vehicle properties.
+
+`MonjaroHudPolicy.approvedProfiles` is deliberately empty. Before adding an entry, obtain the exact build identity, display ID, real dimensions and rotation using the read-only preflight. Confirm the physical free region on the windshield while parked, including factory speed and warnings. Require a separate explicit local opt-in (the private setting defaults off; a user-facing enable control is not exposed yet) and existing overlay permission. The map window must fit inside the approved region and stay below the reference cluster boundary. Do not extrapolate to other firmware or automatically enable the route from a KX11 model string.
+
+The preflight now also reports firmware fingerprint, logical display geometry and interface names without dumping IP/MAC addresses or Wi-Fi credentials. An empty display result can mean the firmware uses a different dumpsys format; it is not proof of missing HUD hardware.
+
+Follow-up: validate the renderer and its cleanup on the exact vehicle, add an explicit in-app control only after profile approval, and run full Android CI. The JVM policy tests and Python host tests are not a substitute for Android integration testing. No authentication keys are included.

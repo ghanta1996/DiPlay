@@ -1,6 +1,6 @@
 import subprocess
 import unittest
-from monjaro_preflight import probe, select_device
+from monjaro_preflight import probe, select_device, display_geometry, interfaces
 
 class PreflightTests(unittest.TestCase):
     def test_multiple_devices_requires_selection(self):
@@ -31,6 +31,14 @@ class PreflightTests(unittest.TestCase):
         self.assertFalse(result["packages"]["com.shihab.diplay"])
         self.assertTrue(result["packages"]["com.lllhys.geeplay"])
         self.assertNotIn("private-serial", repr(result))
+
+    def test_display_geometry_and_interface_names_only(self):
+        raw = 'mDisplayInfo=DisplayInfo{"Private name", displayId 2, real 1920 x 1080, rotation 0}'
+        self.assertEqual(display_geometry(raw), [{"id": 2, "width": 1920, "height": 1080, "rotation": 0}])
+        self.assertEqual(display_geometry(raw + "\n" + raw.replace("1080", "720")), [])
+        self.assertIsNone(display_geometry(None))
+        self.assertEqual(interfaces("4: eth0.11@eth0: <UP> link/ether 01:02:03:04:05:06\n3: wlan1: <UP>"), ["eth0.11", "wlan1"])
+        self.assertIsNone(interfaces(None))
 
     def test_failed_queries_are_unknown_not_false(self):
         def fake(args):
